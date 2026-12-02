@@ -1,0 +1,53 @@
+{
+  "name": "python_chat_6mb",
+  "mode": "pinned",
+  "target_mb": 6.0,
+  "pure_pinned_python": false,
+  "train_docs": 6206,
+  "val_docs": 126,
+  "train_chars": 4099104,
+  "val_chars": 85190,
+  "sources": {
+    "python_curated": {
+      "mode": "pinned",
+      "sections": {
+        "prose: Python documentation": {
+          "docs": 23,
+          "chars": 358595
+        },
+        "prose: library documentation": {
+          "docs": 56,
+          "chars": 388472
+        },
+        "prose: PEPs": {
+          "docs": 26,
+          "chars": 275739
+        },
+        "code: standard library": {
+          "docs": 26,
+          "chars": 462328
+        },
+        "code: TheAlgorithms": {
+          "docs": 49,
+          "chars": 146506
+        },
+        "code: libraries": {
+          "docs": 39,
+          "chars": 454389
+        }
+      },
+      "docs": 233,
+      "chars": 2003099
+    },
+    "chat_qa": {
+      "preset": "alpaca",
+      "docs": 6099,
+      "chars": 2162203
+    }
+  },
+  "sha256": {
+    "train.txt": "93d34908744f8789a970b77608e5b6334ceaef443260491bb374eb06889d9f22",
+    "val.txt": "a45d7fb5305624a1aff133487a6e7152815b3835fc6e6870513ce29ead2081d7"
+  },
+  "created_at": "2026-12-02 10:57:13"
+}

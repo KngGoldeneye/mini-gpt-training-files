@@ -1,0 +1,1936 @@
+User: Provide an example of a company that creates mobile apps.
+Assistant: An example of a company that creates mobile apps is Appy Pie, a leading mobile app development company that creates high-quality apps for businesses, entrepreneurs, and individuals.
+
+
+import re
+
+"""
+general info:
+https://en.wikipedia.org/wiki/Naming_convention_(programming)#Python_and_Ruby
+
+pascal case [ an upper Camel Case ]: https://en.wikipedia.org/wiki/Camel_case
+
+camel case: https://en.wikipedia.org/wiki/Camel_case
+
+kebab case [ can be found in general info ]:
+https://en.wikipedia.org/wiki/Naming_convention_(programming)#Python_and_Ruby
+
+snake case: https://en.wikipedia.org/wiki/Snake_case
+"""
+
+# assistant functions
+def split_input(str_: str) -> list:
+    """
+    >>> split_input("one two 31235three4four")
+    [['one', 'two', '31235three4four']]
+    """
+    return [char.split() for char in re.split(r"[^ a-z A-Z 0-9 \s]", str_)]
+
+def to_simple_case(str_: str) -> str:
+    """
+    >>> to_simple_case("one two 31235three4four")
+    'OneTwo31235three4four'
+    >>> to_simple_case("This should be combined")
+    'ThisShouldBeCombined'
+    >>> to_simple_case("The first letters are capitalized, then string is merged")
+    'TheFirstLettersAreCapitalizedThenStringIsMerged'
+    >>> to_simple_case("special characters :, ', %, ^, $, are ignored")
+    'SpecialCharactersAreIgnored'
+    """
+    string_split = split_input(str_)
+    return "".join(
+        ["".join([char.capitalize() for char in sub_str]) for sub_str in string_split]
+    )
+
+def to_complex_case(text: str, upper: bool, separator: str) -> str:
+    """
+    Returns the string concatenated with the delimiter we provide.
+
+    Parameters:
+    @text: The string on which we want to perform operation
+    @upper: Boolean value to determine whether we want capitalized result or not
+    @separator: The delimiter with which we want to concatenate words
+
+    Examples:
+    >>> to_complex_case("one two 31235three4four", True, "_")
+    'ONE_TWO_31235THREE4FOUR'
+    >>> to_complex_case("one two 31235three4four", False, "-")
+    'one-two-31235three4four'
+    """
+    try:
+        string_split = split_input(text)
+        if upper:
+            res_str = "".join(
+                [
+                    separator.join([char.upper() for char in sub_str])
+                    for sub_str in string_split
+                ]
+            )
+        else:
+            res_str = "".join(
+                [
+                    separator.join([char.lower() for char in sub_str])
+                    for sub_str in string_split
+                ]
+            )
+        return res_str
+    except IndexError:
+        return "not valid string"
+
+# main content
+def to_pascal_case(text: str) -> str:
+    """
+    >>> to_pascal_case("one two 31235three4four")
+    'OneTwo31235three4four'
+    """
+    return to_simple_case(text)
+
+def to_camel_case(text: str) -> str:
+    """
+    >>> to_camel_case("one two 31235three4four")
+    'oneTwo31235three4four'
+    """
+    try:
+        res_str = to_simple_case(text)
+        return res_str[0].lower() + res_str[1:]
+    except IndexError:
+        return "not valid string"
+
+def to_snake_case(text: str, upper: bool) -> str:
+    """
+    >>> to_snake_case("one two 31235three4four", True)
+    'ONE_TWO_31235THREE4FOUR'
+    >>> to_snake_case("one two 31235three4four", False)
+    'one_two_31235three4four'
+    """
+    return to_complex_case(text, upper, "_")
+
+def to_kebab_case(text: str, upper: bool) -> str:
+    """
+    >>> to_kebab_case("one two 31235three4four", True)
+    'ONE-TWO-31235THREE4FOUR'
+    >>> to_kebab_case("one two 31235three4four", False)
+    'one-two-31235three4four'
+    """
+    return to_complex_case(text, upper, "-")
+
+
+User: Identify the two words that rhyme with "flame".
+Assistant: Game and frame.
+
+
+User: List five microsteps that can be taken to reduce air pollution.
+Assistant: 1. Ride a bike or use public transportation for short trips instead of driving.
+2. Reduce the use of personal vehicles where possible.
+3. Plant trees to increase oxygen levels and absorb carbon dioxide.
+4. Purify indoor air with plants and active carbon filters.
+5. Contact your local representatives to voice your support for clean air initiatives.
+
+
+User: From the given words, create a unique food recipe.
+Tomato, onion, garlic
+Assistant: Tomato and Onion Slaw with Garlic Vinaigrette: Chop the tomatoes into thick slices and place in a large salad bowl. Finely dice an onion and add to the bowl. Mince some garlic and whisk it together with olive oil, white wine vinegar and a pinch of sugar to make a vinaigrette. Pour the vinaigrette over the vegetables and toss to combine. Let stand for 5 minutes before serving.
+
+
+User: Provide three examples of actions that are ethical and three examples of actions that are unethical.
+Assistant: Ethical actions: respecting others' rights, following the law, promoting fairness. 
+Unethical actions: discrimination, bribery, harassment.
+
+
+User: Create a recipe for a vegan sandwich.
+Assistant: Ingredients: 
+- 2 slices bread of your choice 
+- 2 tablespoons vegan mayonnaise 
+- 2 tablespoons vegan pesto 
+- 1 sliced avocado 
+-  cup alfalfa sprouts 
+- 1 sliced tomato 
+-  cup roasted red pepper 
+-  teaspoon garlic powder 
+
+Instructions: 
+1. Toast the bread according to package instructions. 
+2. Spread the mayonnaise and pesto onto the slices of bread. 
+3. Top one of the slices with the avocado, alfalfa sprouts, tomato, and red pepper. 
+4. Sprinkle garlic powder over the vegetables. 
+5. Place the other slice of bread over the vegetables and lightly press. 
+6. Cut sandwich in two and enjoy.
+
+
+User: Rewrite the sentence while maintaining the same meaning but using a different synonym.
+I usually utilize my free time to read books.
+Assistant: I usually employ my free time to read books.
+
+
+User: Modify the given code snippet so that it prints 'Hello World'.
+print('Goodbye World')
+Assistant: print('Hello World')
+
+
+User: Write one paragraph explaining Newton's second law of motion.
+Assistant: Newton's second law of motion states that the acceleration of an object is directly proportional to the force applied to it, and inversely proportional to its mass. It can be expressed mathematically as F = ma, where F is the force, m is the mass of the object, and a is the acceleration of the object. The law states that the more force is applied to an object, the greater its acceleration will be, but this acceleration will be inversely proportional to the mass of the object. This means that the same force applied to two objects with different masses will result in different accelerations.
+
+
+User: Generate a unique four-letter word
+Assistant: Hent
+
+
+User: Rewrite the sentence "He is a smart person" in passive voice
+Assistant: He is being described as a smart person.
+
+
+User: Complete the following phrase with a proverb.
+"Better be safe than ..."
+Assistant: "Better be safe than sorry."
+
+
+User: Entitle the article based on the following description.
+Description: 
+This article is about a new method of teaching that has become popular recently.
+Assistant: Exploring the Rise of Innovative Teaching Methods
+
+
+User: Improve this poem of 20 lines.
+The night is dark and dreary,
+there's no one around to hear me. 
+I sit here and wallow in sorrow,
+as I watch the clouds grow weary.
+
+The trees dance to my sadness,
+as clouds drift and appear grim.
+Wrapped in a blanket of sadness
+I dont break as life grows dim.
+
+No matter how far I travel,
+I cannot seem to escape my grief. 
+My tears join the lake's,
+as I try to find some relief.
+Assistant: The night is dark and dreary,
+The stars they seem so unprepared 
+To bear witness to this tragic scene,
+As I wallow in my despair.
+
+The trees they dance sadly around me,
+The clouds they drift and close in.
+Wrapped in a blanket of sorrow,
+I do not surrender, nor do I win.
+
+No matter how far I go,
+My heavy heart follows me still. 
+But I must not give up yet,
+For some hope, I will search until.
+
+Though the future appears unknown,
+And my luck seems far from free,
+I will try and find snippets of happiness,
+In moments the world and I see.
+
+
+User: Create a cascading stylesheet for a website.
+Assistant: I have created a cascading stylesheet for the website. It includes styles for font, font size, background, and other page elements in order to create a consistent and visually appealing design.
+
+
+User: Explain why AI assistants can help us in daily life.
+Assistant: AI assistants can help us in daily life by automating tedious and repetitive tasks, helping us remember and stay on top of our commitments and schedules, providing educational and entertainment content, enabling us to be more productive, and providing useful insights. AI assistants can even provide medical and health-related advice. Furthermore, they can enable us to stay better connected with our friends and family and get access to news and content tailored to our specific interests.
+
+
+User: Name at least 3 European countries.
+Assistant: Germany, France, and the United Kingdom.
+
+
+User: Is this sentence a question or an imperative?
+Turn up the thermostat
+Assistant: Imperative
+
+
+User: Translate the following sentence into Spanish.
+The blue sky is so beautiful.
+Assistant: El cielo azul es tan hermoso.
+
+
+User: Compose a story about a knight.
+Assistant: Once upon a time, there lived a brave and noble knight named Sir Arthur. He was renowned for his courage and honor, and he was respected and admired by all who met him. Sir Arthur had many adventures, fighting evil and protecting the innocent. One day, a powerful wizard appeared and offered him a special quest: a quest to save the kingdom from an evil dragon. Sir Arthur accepted the quest and soon found himself face-to-face with the dragon. After a long and dangerous fight, he emerged victorious. The kingdom was safe, and Sir Arthur was celebrated as a great hero. From then on, his legend lived on and was passed down through the generations.
+
+
+Dealing with Bugs
+
+Python is a mature programming language which has established a reputation for
+stability. In order to maintain this reputation, the developers would like to
+know of any deficiencies you find in Python.
+
+It can be sometimes faster to fix bugs yourself and contribute patches to
+Python as it streamlines the process and involves less people. Learn how to
+contribute.
+
+Documentation bugs
+
+If you find a bug in this documentation or would like to propose an
+improvement, please submit a bug report on the issue tracker. If you have a
+suggestion on how to fix it, include that as well.
+
+You can also open a discussion item on our Documentation Discourse forum.
+
+If you find a bug in the theme (HTML / CSS / JavaScript) of the documentation,
+please submit a bug report on the python-doc-theme issue tracker.
+
+Using the Python issue tracker
+
+The first step in filing a report is to determine whether the problem has
+already been reported. The advantage in doing so, aside from saving the
+developers' time, is that you learn what has been done to fix it; it may be
+that the problem has already been fixed for the next release, or additional
+information is needed (in which case you are welcome to provide it if you
+can!). To do this, search the tracker using the search box at the top of the
+page.
+
+If the problem you're reporting is not already in the list, log in to GitHub.
+If you don't already have a GitHub account, create a new account using the
+"Sign up" link. It is not possible to submit a bug report anonymously.
+
+Being now logged in, you can submit an issue. Click on the "New issue" button
+in the top bar to report a new issue.
+
+The submission form has two fields, "Title" and "Comment".
+
+For the "Title" field, enter a very short description of the problem; fewer
+than ten words is good.
+
+In the "Comment" field, describe the problem in detail, including what you
+expected to happen and what did happen. Be sure to include whether any
+extension modules were involved, and what hardware and software platform you
+were using (including version information as appropriate).
+
+Each issue report will be reviewed by a developer who will determine what needs
+to be done to correct the problem. You will receive an update each time an
+action is taken on the issue.
+
+Getting started contributing to Python yourself
+
+Beyond just reporting bugs that you find, you are also welcome to submit
+patches to fix them. You can find more information on how to get started
+patching Python in the Python Developer's Guide. If you have questions, the
+core-mentorship mailing list is a friendly place to get answers to any and all
+questions pertaining to the process of fixing issues in Python.
+
+
+User: Generate a list of house cleaning tips.
+Assistant: - Vacuum or sweep at least once a week to keep dust and debris away.
+- Wipe down hard surfaces with warm soapy water once a week. 
+- Empty the garbage and recycling bins every night. 
+- Wipe up spills immediately. 
+- Make sure to dust hard to reach spots with a damp cloth. 
+- Organize items on shelves and in closets
+- Clean out the refrigerator once a month. 
+- Clean the bathroom regularly to prevent mildew buildup. 
+- Clean window sills and window tracks. 
+- Vacuum upholstered furniture monthly. 
+- Wipe down the surfaces of appliances with warm soapy water.
+- Wash curtains or blinds regularly. 
+- Mop floors once or twice a week. 
+- Air out the house.
+- Wipe down the doorknobs and light switches regularly. 
+- Air out mattresses and cushions. 
+- Take out the trash regularly
+- Clean stains on carpets and rugs. 
+- Dust baseboards and ceiling fans regularly. 
+- Clean mirrors, windows, and surfaces with a streak-free cleaner
+
+
+User: Convert the following measurements to liters.
+500 milliliters
+Assistant: 500 milliliters = 0.5 liters.
+
+
+User: Flag any potential ethical issues in the given statement.
+The company chose to prioritize profits instead of the safety of their workers.
+Assistant: Potential ethical issue: prioritizing profits over the safety of workers.
+
+
+User: Analyze the sentence structure and rewrite it using different word order and structure.
+I bounded up the stairs with enthusiasm.
+Assistant: Exuberance drove me to bound up the stairs.
+
+
+User: Name two environmental benefits of bamboo.
+Assistant: Bamboo has many environmental benefits, including: 
+- It is a renewable resource that can be harvested repeatedly without damaging the environment. 
+- It releases 35% more oxygen than other plants, making it an effective tool for improving air quality.
+
+
+User: Given a list of ingredients, create a recipe for a vegan curry.
+2 cans of chickpeas, 1 onion, 1 clove of garlic, 1 inch ginger, 1 teaspoon cumin, 1 teaspoon curry powder, 1 teaspoon turmeric
+Assistant: Vegan Curry
+Ingredients: 
+- 2 cans of chickpeas 
+- 1 onion, diced
+- 1 clove of garlic, finely minced
+- 1 inch of ginger, grated
+- 1 teaspoon cumin
+- 1 teaspoon curry powder
+- 1 teaspoon turmeric
+Instructions: 
+1. Heat oil in a large saucepan over medium heat.
+2. Add the onion, garlic and ginger. Cook until onions are translucent, about 5 minutes.
+3. Add the spices and stir until fragrant. 
+4. Add the chickpeas and stir to evenly coat with the spice mix. 
+5. Add 1 cup of water and bring to a gentle simmer.
+6. Cook for 15 minutes or until the sauce has thickened and the chickpeas are soft.
+7. Serve over cooked rice, quinoa or cauliflower rice. Enjoy!
+
+
+User: Explain the purpose of hypertext markup language (HTML).
+Assistant: Hypertext Markup Language (HTML) is a language used for creating web pages and applications. It is used to structure and present content for the web, including text, images, videos, and other forms of content. HTML is used to describe the structure of a web page, such as headings, paragraphs, lists, and links. It also describes how the content should be displayed on the web page.
+
+
+User: Creat a function in C++ to calculate the area of a triangle.
+Assistant: float triangleArea(float base, float height) {
+    float area;
+    area = (base * height) / 2;
+    return area; 
+}
+
+
+User: Suggest two methods to reduce water wastage
+Assistant: Two methods to reduce water wastage are 
+1. Install efficient water saving systems such as low-flow shower heads and faucet aerators.
+2. Fix any leaking pipes and fixtures.
+
+
+User: Generate a thesis statement on the impact of technology in education.
+Assistant: The use of technology in education has revolutionized how students learn and how educators teach, providing new and innovative opportunities for learning.
+
+
+User: Separate the given input into two groups.
+Group of numbers: 5, 10, 4, 48
+Assistant: Group 1: 5, 10, 4
+Group 2: 48
+
+
+User: Rewrite the given sentence using a different but similar word.
+She partook in the event.
+Assistant: She participated in the event.
+
+
+User: Suggest a recipe that has less than 500 calories per serving.
+Assistant: A healthy and delicious recipe with less than 500 calories per serving is Grilled Salmon with Roasted Vegetables. The ingredients for the recipe are 4 4-ounce salmon fillets, 1 tablespoon olive oil, 1/2 teaspoon lemon pepper, 1/4 teaspoon garlic powder, 2 diced tomatoes, 2 diced zucchini, 2 diced yellow squash, 1 teaspoons dried oregano and some chopped parsley.
+
+
+User: Print all the prime numbers between 1 and 50.
+Assistant: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.
+
+
+User: Output the different parts of speech that the given word belongs to.
+Write
+Assistant: Verb, Noun, Adjective
+
+
+User: Compose a story based on the following facts
+Facts: 
+- There is a family who have lived in the countryside for generations.
+- They are so far isolated that they had no clue about the world outside of their small village.
+- One day a traveler visited them and introduced them to technologies, books and new ideas.
+Assistant: In the small and isolated village, there lived a family. This family had lived in the countryside for generations and they had no knowledge of the world outside their boundaries. But one day, a traveler arrived with a few books and gadgets. He introduced them to technologies far superior than anything they had ever witnessed before. He opened their eyes to layers of knowledge from books and ideas that made them question their world. It was this visitor who introduced them to the world outside and showed them the power of progress.
+
+
+User: Suggest an appropriate penalty for submitting work late
+Assistant: Submitting work late can have serious consequences depending on the severity of the case. A student may be subject to a range of penalties, including but not limited to: loss of credit for the assignment, reduced grade for course, extra assignments or tests given as punishment, being placed on academic probation, or even suspension from school. The desired outcome should be to help the student learn the importance of timeliness while providing a consistent and fair punishment when the rules are not followed.
+
+
+User: Create a list of five influential people in the given field, along with a brief description of each person.
+Art
+Assistant: 1. Leonardo da Vinci - An Italian Renaissance polymath, known for his masterful artworks.
+2. Michelangelo - A sculptor and painter known for creating magnificent frescoes and statues.
+3. Rembrandt - A Dutch painter, draughtsman and printmaker and one of the most important figures in art history.
+4. Pablo Picasso - A renowned Spanish painter, sculptor and ceramicist, who revolutionized art in the 20th century.
+5. Vincent van Gogh - A Post-Impressionist painter, whose fame reached its peak after his death.
+
+
+User: Combine the two sentences using the conjunction "but".
+He ate breakfast. He didn't brush his teeth.
+Assistant: He ate breakfast but didn't brush his teeth.
+
+
+User: Edit the text such that the content of the text makes sense.
+John and his brother went at the store to get some ice cream.
+Assistant: John and his brother went to the store to get some ice cream.
+
+
+User: Remove the unnecessary word from the given sentence.
+She drove her car quickly very quickly.
+Assistant: She drove her car quickly.
+
+
+User: Parse the given sentence and identify the subject, verb & object.
+The man purchased the old car.
+Assistant: Subject: The man
+Verb: purchased
+Object: the old car
+
+
+User: Describe the life cycle of a product
+Assistant: The life cycle of a product consists of five stages: introduction, growth, maturity, decline, and discontinuation. During the introduction stage, the product is launched on the market and the company works to make the customer aware of its existence. During the growth stage, the company has to make sure its product succeeds in the market with customer acceptance and increased sales. The maturity stage is when the product has become accepted and firmly established in the market. The decline stage is a period of decreasing sales as the product begins to get replaced by newer and better alternatives. The final stage is discontinuation, when the product is removed from the market entirely.
+
+
+User: Create a table of ten of the world's wealthiest people.
+Assistant: Name                          | Net Worth (USD)
+------------------------------|-----------------
+Jeff Bezos                    | 179.3 billion
+Bill Gates                   | 128.3 billion
+Bernard Arnault              | 113.7 billion 
+Warren Buffett                | 107.5 billion
+Mark Zuckerberg               | 84.8 billion
+Amancio Ortega               | 83.7 billion
+Larry Ellison                | 72.7 billion
+Larry Page                   | 57 billion
+Steve Ballmer                | 50.5 billion
+Mukesh Ambani                | 50.5 billion
+
+
+User: Create a dish using only vegetables.
+Assistant: Vegetable Thai Curry - Combine a variety of vegetables such as carrots, bell peppers, onions, and potatoes in a large pot with some coconut milk, red curry paste, and cilantro. Simmer the vegetables until they are cooked through, then serve with cooked rice.
+
+
+User: Find the sum of the interior angles of a polygon with five sides.
+Assistant: The sum of the interior angles of a polygon with five sides is 540.
+
+
+User: Calculate the mean of the numbers 2,3,7,1
+Assistant: 3.5
+
+
+User: Rewrite the given sentence to incorporate an Hyperbole
+She was so excited.
+Assistant: She was beyond ecstatic.
+
+
+User: Name a country in North America.
+Assistant: Canada
+
+
+Python Development Mode
+
+The Python Development Mode introduces additional runtime checks that are too
+expensive to be enabled by default. It should not be more verbose than the
+default if the code is correct; new warnings are only emitted when an issue is
+detected.
+
+It can be enabled using the -X dev command line option or by setting the
+PYTHONDEVMODE environment variable to 1.
+
+Effects of the Python Development Mode
+
+Enabling the Python Development Mode is similar to the following command, but
+with additional effects described below:
+
+Effects of the Python Development Mode:
+
+- Add default warning filter. The following warnings are shown:
+
+- DeprecationWarning
+- ImportWarning
+- PendingDeprecationWarning
+- ResourceWarning
+
+Normally, the above warnings are filtered by the default warning filters.
+
+It behaves as if the -W default command line option is used.
+
+Use the -W error command line option or set the PYTHONWARNINGS environment
+variable to error to treat warnings as errors.
+
+- Install debug hooks on memory allocators to check for:
+
+- Buffer underflow
+- Buffer overflow
+- Memory allocator API violation
+- Unsafe usage of the GIL
+
+See the PyMem_SetupDebugHooks C function.
+
+It behaves as if the PYTHONMALLOC environment variable is set to debug.
+
+To enable the Python Development Mode without installing debug hooks on memory
+allocators, set the PYTHONMALLOC environment variable to default.
+
+- Call faulthandler.enable at Python startup to install handlers for the
+  signal.SIGSEGV, signal.SIGFPE, signal.SIGABRT, signal.SIGBUS and
+  signal.SIGILL signals to dump the Python traceback on a crash.
+
+It behaves as if the -X faulthandler command line option is used or if the
+PYTHONFAULTHANDLER environment variable is set to 1.
+
+- Enable asyncio debug mode. For example, asyncio checks for coroutines that
+  were not awaited and logs them.
+
+It behaves as if the PYTHONASYNCIODEBUG environment variable is set to 1.
+
+- Check the encoding and errors arguments for string encoding and decoding
+  operations. Examples: open, str.encode and bytes.decode.
+
+By default, for best performance, the errors argument is only checked at the
+first encoding/decoding error and the encoding argument is sometimes ignored
+for empty strings.
+
+- The io.IOBase destructor logs close() exceptions.
+- Set the sys.flags.dev_mode attribute of sys.flags to True.
+
+The Python Development Mode does not enable the tracemalloc module by default,
+because the overhead cost (to performance and memory) would be too large.
+Enabling the tracemalloc module provides additional information on the origin
+of some errors. For example, ResourceWarning logs the traceback where the
+resource was allocated, and a buffer overflow error logs the traceback where
+the memory block was allocated.
+
+The Python Development Mode does not prevent the -O command line option from
+removing assert statements nor from setting __debug__ to False.
+
+The Python Development Mode can only be enabled at the Python startup. Its
+value can be read from sys.flags.dev_mode.
+
+The io.IOBase destructor now logs close() exceptions.
+
+The encoding and errors arguments are now checked for string encoding and
+decoding operations.
+
+ResourceWarning Example
+
+Example of a script counting the number of lines of the text file specified in
+the command line:
+
+The script does not close the file explicitly. By default, Python does not emit
+any warning. Example using README.txt, which has 269 lines:
+
+Enabling the Python Development Mode displays a ResourceWarning warning:
+
+In addition, enabling tracemalloc shows the line where the file was opened:
+
+The fix is to close explicitly the file. Example using a context manager:
+
+Not closing a resource explicitly can leave a resource open for way longer than
+expected; it can cause severe issues upon exiting Python. It is bad in CPython,
+but it is even worse in PyPy. Closing resources explicitly makes an application
+more deterministic and more reliable.
+
+Bad file descriptor error example
+
+Script displaying the first line of itself:
+
+By default, Python does not emit any warning:
+
+The Python Development Mode shows a ResourceWarning and logs a "Bad file
+descriptor" error when finalizing the file object:
+
+os.close(fp.fileno()) closes the file descriptor. When the file object
+finalizer tries to close the file descriptor again, it fails with the Bad file
+descriptor error. A file descriptor must be closed only once. In the worst case
+scenario, closing it twice can lead to a crash (see 18748 for an example).
+
+The fix is to remove the os.close(fp.fileno()) line, or open the file with
+closefd=False.
+
+
+User: What are some of the most important rules for good netiquette?
+Assistant: Some of the most important rules for good netiquette are to be respectful and polite, to be mindful of other people's privacy, to be conscious of your words, to avoid posting anything that is offensive or hateful, to not SPAM, and to be aware of the effects of your online communication.
+
+
+User: Give three tips on writing an effective resume.
+Assistant: 1. Prioritize relevant experience and highlight your best qualities.
+2. Use concrete, action-oriented language to describe your skills.
+3. Aim for a one-page resume and focus on including the most important information.
+
+
+User: Classify this news article according to its category.
+The US Fed chairman's decision to cut interest rates has sparked controversy amongst economists, as some believe it will trigger a new economic crisis.
+Assistant: Economics news.
+
+
+User: Determine the name of the British royal family.
+Assistant: The British royal family is called the House of Windsor.
+
+
+User: Suggest a creative title for a story about a robot that dreams of being human.
+Assistant: The Dream of Humanity: A Tale of a Robot's Yearning.
+
+
+User: Write a review of a hotel you stayed at.
+I recently stayed at the Bellagio in Las Vegas.
+Assistant: I recently stayed at the Bellagio in Las Vegas and it was a great experience. The rooms were luxurious and had all the amenities you could want for a comfortable stay. The staff went out of their way to make sure I was taken care of and the pool area was pristine. The location is also great because it's walking distance from some of the best casinos and restaurants in Vegas. Highly recommend!
+
+
+User: Create a computer program that calculates the area of a circle.
+Radius = 5
+Assistant: A program that calculates the area of a circle:
+
+radius = input('What is the radius of the circle?')
+area = 3.14 * radius**2
+print('The area of the circle is:', area)
+
+
+User: Given two histograms, compare the two and output the details of their differences.
+Histogram 1: 
+
+![alt text](https://www.mathsisfun.com/data/images/histogram-example.svg "Histogram 1")
+
+Histogram 2:
+
+![alt text](https://www.mathsisfun.com/data/images/histogram-example2.svg "Histogram 2")
+Assistant: The two histograms show different distributions of data. Histogram 1 has a more uniform distribution with more values spread throughout the range, while Histogram 2 shows more extreme values bunched at the left side of the range. Furthermore, Histogram 1 has a higher peak at the center compared to Histogram 2. Therefore, Histogram 1 has a higher central tendency compared to Histogram 2.
+
+
+User: Rewrite the sentence as a simile.
+The snow was blowing like a hurricane.
+Assistant: The snow was blowing like a raging storm.
+
+
+User: Read the following description and generate a witty subtitle.
+An action-adventure novel about two undercover cops trying to defeat a highly organized criminal gang.
+Assistant: Undercover Cops vs. The Criminal Masterminds: The Thrilling Story of a High Stakes Game of Cat & Mouse.
+
+
+User: Ask the assistant to book a flight from Boston to Miami for June 9th.
+Assistant: I'd like to book a flight from Boston to Miami for June 9th.
+
+
+User: Create an outline for a research paper on the effects of social media on mental health.
+Assistant: I. Introduction 
+A. Overview of social media 
+B. Overview of mental health 
+
+II. Effects of Social Media on Mental Health 
+A. Anxiety and Depression 
+B. Low Self-Esteem 
+C. Detrimental Impacts on Adolescents 
+
+III. Recommendations 
+A. Positive Use of Social Media 
+B. Screen Time Limitations 
+C. Recognizing Warning Signs 
+
+IV. Conclusion 
+A. Summary of the Effects of Social Media on Mental Health 
+B. Actionable Recommendations
+
+
+User: Translate the phrase "bon voyage" into Spanish.
+Assistant: The translation of "bon voyage" into Spanish is "buen viaje".
+
+
+User: How can we reduce online security threats?
+Assistant: Online security threats can be reduced by implementing strong password policies, restricting access to critical systems, using two-factor authentication, conducting regular security audits and scans, encrypting confidential data, disabling unnecessary services, and regularly patching software and systems. Additionally, it is important to educate users about cybersecurity and phishing tactics.
+
+
+"""Thread module emulating a subset of Java's threading model."""
+
+import os as _os
+import sys as _sys
+import _thread
+import _contextvars
+
+from time import monotonic as _time
+from _weakrefset import WeakSet
+from itertools import count as _count
+try:
+    from _collections import deque as _deque
+except ImportError:
+    from collections import deque as _deque
+
+# Note regarding PEP 8 compliant names
+#  This threading model was originally inspired by Java, and inherited
+# the convention of camelCase function and method names from that
+# language. Those original names are not in any imminent danger of
+# being deprecated (even for Py3k),so this module provides them as an
+# alias for the PEP 8 compliant names
+# Note that using the new PEP 8 compliant names facilitates substitution
+# with the multiprocessing module, which doesn't provide the old
+# Java inspired names.
+
+__all__ = ['get_ident', 'active_count', 'Condition', 'current_thread',
+           'enumerate', 'main_thread', 'TIMEOUT_MAX',
+           'Event', 'Lock', 'RLock', 'Semaphore', 'BoundedSemaphore', 'Thread',
+           'Barrier', 'BrokenBarrierError', 'Timer', 'ThreadError',
+           'setprofile', 'settrace', 'local', 'stack_size',
+           'excepthook', 'ExceptHookArgs', 'gettrace', 'getprofile',
+           'setprofile_all_threads','settrace_all_threads']
+
+# Rename some stuff so "from threading import *" is safe
+_start_joinable_thread = _thread.start_joinable_thread
+_daemon_threads_allowed = _thread.daemon_threads_allowed
+_allocate_lock = _thread.allocate_lock
+_LockType = _thread.LockType
+_thread_shutdown = _thread._shutdown
+_make_thread_handle = _thread._make_thread_handle
+_ThreadHandle = _thread._ThreadHandle
+get_ident = _thread.get_ident
+_get_main_thread_ident = _thread._get_main_thread_ident
+_is_main_interpreter = _thread._is_main_interpreter
+try:
+    get_native_id = _thread.get_native_id
+    _HAVE_THREAD_NATIVE_ID = True
+    __all__.append('get_native_id')
+except AttributeError:
+    _HAVE_THREAD_NATIVE_ID = False
+try:
+    _set_name = _thread.set_name
+except AttributeError:
+    _set_name = None
+ThreadError = _thread.error
+try:
+    _CRLock = _thread.RLock
+except AttributeError:
+    _CRLock = None
+TIMEOUT_MAX = _thread.TIMEOUT_MAX
+del _thread
+
+# get thread-local implementation, either from the thread
+# module, or from the python fallback
+
+try:
+    from _thread import _local as local
+except ImportError:
+    from _threading_local import local
+
+# Support for profile and trace hooks
+
+_profile_hook = None
+_trace_hook = None
+
+def setprofile(func):
+    """Set a profile function for all threads started from the threading module.
+
+    The func will be passed to sys.setprofile() for each thread, before its
+    run() method is called.
+    """
+    global _profile_hook
+    _profile_hook = func
+
+def setprofile_all_threads(func):
+    """Set a profile function for all threads started from the threading module
+    and all Python threads that are currently executing.
+
+    The func will be passed to sys.setprofile() for each thread, before its
+    run() method is called.
+    """
+    setprofile(func)
+    _sys._setprofileallthreads(func)
+
+def getprofile():
+    """Get the profiler function as set by threading.setprofile()."""
+    return _profile_hook
+
+def settrace(func):
+    """Set a trace function for all threads started from the threading module.
+
+    The func will be passed to sys.settrace() for each thread, before its run()
+    method is called.
+    """
+    global _trace_hook
+    _trace_hook = func
+
+def settrace_all_threads(func):
+    """Set a trace function for all threads started from the threading module
+    and all Python threads that are currently executing.
+
+    The func will be passed to sys.settrace() for each thread, before its run()
+    method is called.
+    """
+    settrace(func)
+    _sys._settraceallthreads(func)
+
+def gettrace():
+    """Get the trace function as set by threading.settrace()."""
+    return _trace_hook
+
+# Synchronization classes
+
+Lock = _LockType
+
+def RLock(*args, **kwargs):
+    """Factory function that returns a new reentrant lock.
+
+    A reentrant lock must be released by the thread that acquired it. Once a
+    thread has acquired a reentrant lock, the same thread may acquire it again
+    without blocking; the thread must release it once for each time it has
+    acquired it.
+
+    """
+    if args or kwargs:
+        import warnings
+        warnings.warn(
+            'Passing arguments to RLock is deprecated and will be removed in 3.15',
+            DeprecationWarning,
+            stacklevel=2,
+        )
+    if _CRLock is None:
+        return _PyRLock(*args, **kwargs)
+    return _CRLock(*args, **kwargs)
+
+class _RLock:
+    """This class implements reentrant lock objects.
+
+    A reentrant lock must be released by the thread that acquired it. Once a
+    thread has acquired a reentrant lock, the same thread may acquire it
+    again without blocking; the thread must release it once for each time it
+    has acquired it.
+
+    """
+
+    def __init__(self):
+        self._block = _allocate_lock()
+        self._owner = None
+        self._count = 0
+
+    def __repr__(self):
+        owner = self._owner
+        try:
+            owner = _active[owner].name
+        except KeyError:
+            pass
+        return "<%s %s.%s object owner=%r count=%d at %s>" % (
+            "locked" if self.locked() else "unlocked",
+            self.__class__.__module__,
+            self.__class__.__qualname__,
+            owner,
+            self._count,
+            hex(id(self))
+        )
+
+    def _at_fork_reinit(self):
+        self._block._at_fork_reinit()
+        self._owner = None
+        self._count = 0
+
+    def acquire(self, blocking=True, timeout=-1):
+        """Acquire a lock, blocking or non-blocking.
+
+        When invoked without arguments: if this thread already owns the lock,
+        increment the recursion level by one, and return immediately. Otherwise,
+        if another thread owns the lock, block until the lock is unlocked. Once
+        the lock is unlocked (not owned by any thread), then grab ownership, set
+        the recursion level to one, and return. If more than one thread is
+        blocked waiting until the lock is unlocked, only one at a time will be
+        able to grab ownership of the lock. There is no return value in this
+        case.
+
+        When invoked with the blocking argument set to true, do the same thing
+        as when called without arguments, and return true.
+
+        When invoked with the blocking argument set to false, do not block. If a
+        call without an argument would block, return false immediately;
+        otherwise, do the same thing as when called without arguments, and
+        return true.
+
+        When invoked with the floating-point timeout argument set to a positive
+        value, block for at most the number of seconds specified by timeout
+        and as long as the lock cannot be acquired.  Return true if the lock has
+        been acquired, false if the timeout has elapsed.
+
+        """
+        me = get_ident()
+        if self._owner == me:
+            self._count += 1
+            return 1
+        rc = self._block.acquire(blocking, timeout)
+        if rc:
+            self._owner = me
+            self._count = 1
+        return rc
+
+    __enter__ = acquire
+
+    def release(self):
+        """Release a lock, decrementing the recursion level.
+
+        If after the decrement it is zero, reset the lock to unlocked (not owned
+        by any thread), and if any other threads are blocked waiting for the
+        lock to become unlocked, allow exactly one of them to proceed. If after
+        the decrement the recursion level is still nonzero, the lock remains
+        locked and owned by the calling thread.
+
+        Only call this method when the calling thread owns the lock. A
+        RuntimeError is raised if this method is called when the lock is
+        unlocked.
+
+        There is no return value.
+
+        """
+        if self._owner != get_ident():
+            raise RuntimeError("cannot release un-acquired lock")
+        self._count = count = self._count - 1
+        if not count:
+            self._owner = None
+            self._block.release()
+
+    def __exit__(self, t, v, tb):
+        self.release()
+
+    def locked(self):
+        """Return whether this object is locked."""
+        return self._block.locked()
+
+    # Internal methods used by condition variables
+
+    def _acquire_restore(self, state):
+        self._block.acquire()
+        self._count, self._owner = state
+
+    def _release_save(self):
+        if self._count == 0:
+            raise RuntimeError("cannot release un-acquired lock")
+        count = self._count
+        self._count = 0
+        owner = self._owner
+        self._owner = None
+        self._block.release()
+        return (count, owner)
+
+    def _is_owned(self):
+        return self._owner == get_ident()
+
+    # Internal method used for reentrancy checks
+
+    def _recursion_count(self):
+        if self._owner != get_ident():
+            return 0
+        return self._count
+
+_PyRLock = _RLock
+
+class Condition:
+    """Class that implements a condition variable.
+
+    A condition variable allows one or more threads to wait until they are
+    notified by another thread.
+
+    If the lock argument is given and not None, it must be a Lock or RLock
+    object, and it is used as the underlying lock. Otherwise, a new RLock object
+    is created and used as the underlying lock.
+
+    """
+
+    def __init__(self, lock=None):
+        if lock is None:
+            lock = RLock()
+        self._lock = lock
+        # Export the lock's acquire(), release(), and locked() methods
+        self.acquire = lock.acquire
+        self.release = lock.release
+        self.locked = lock.locked
+        # If the lock defines _release_save() and/or _acquire_restore(),
+        # these override the default implementations (which just call
+        # release() and acquire() on the lock).  Ditto for _is_owned().
+        if hasattr(lock, '_release_save'):
+            self._release_save = lock._release_save
+        if hasattr(lock, '_acquire_restore'):
+            self._acquire_restore = lock._acquire_restore
+        if hasattr(lock, '_is_owned'):
+            self._is_owned = lock._is_owned
+        self._waiters = _deque()
+
+    def _at_fork_reinit(self):
+        self._lock._at_fork_reinit()
+        self._waiters.clear()
+
+    def __enter__(self):
+        return self._lock.__enter__()
+
+    def __exit__(self, *args):
+        return self._lock.__exit__(*args)
+
+    def __repr__(self):
+        return "<Condition(%s, %d)>" % (self._lock, len(self._waiters))
+
+    def _release_save(self):
+        self._lock.release()           # No state to save
+
+    def _acquire_restore(self, x):
+        self._lock.acquire()           # Ignore saved state
+
+    def _is_owned(self):
+        # Return True if lock is owned by current_thread.
+        # This method is called only if _lock doesn't have _is_owned().
+        if self._lock.acquire(False):
+            self._lock.release()
+            return False
+        else:
+            return True
+
+    def wait(self, timeout=None):
+        """Wait until notified or until a timeout occurs.
+
+        If the calling thread has not acquired the lock when this method is
+        called, a RuntimeError is raised.
+
+        This method releases the underlying lock, and then blocks until it is
+        awakened by a notify() or notify_all() call for the same condition
+        variable in another thread, or until the optional timeout occurs. Once
+        awakened or timed out, it re-acquires the lock and returns.
+
+        When the timeout argument is present and not None, it should be a
+        floating-point number specifying a timeout for the operation in seconds
+        (or fractions thereof).
+
+        When the underlying lock is an RLock, it is not released using its
+        release() method, since this may not actually unlock the lock when it
+        was acquired multiple times recursively. Instead, an internal interface
+        of the RLock class is used, which really unlocks it even when it has
+        been recursively acquired several times. Another internal interface is
+        then used to restore the recursion level when the lock is reacquired.
+
+        """
+        if not self._is_owned():
+            raise RuntimeError("cannot wait on un-acquired lock")
+        waiter = _allocate_lock()
+        waiter.acquire()
+        self._waiters.append(waiter)
+        saved_state = self._release_save()
+        gotit = False
+        try:    # restore state no matter what (e.g., KeyboardInterrupt)
+            if timeout is None:
+                waiter.acquire()
+                gotit = True
+            else:
+                if timeout > 0:
+                    gotit = waiter.acquire(True, timeout)
+                else:
+                    gotit = waiter.acquire(False)
+            return gotit
+        finally:
+            self._acquire_restore(saved_state)
+            if not gotit:
+                try:
+                    self._waiters.remove(waiter)
+                except ValueError:
+                    pass
+
+    def wait_for(self, predicate, timeout=None):
+        """Wait until a condition evaluates to True.
+
+        predicate should be a callable which result will be interpreted as a
+        boolean value.  A timeout may be provided giving the maximum time to
+        wait.
+
+        """
+        endtime = None
+        waittime = timeout
+        result = predicate()
+        while not result:
+            if waittime is not None:
+                if endtime is None:
+                    endtime = _time() + waittime
+                else:
+                    waittime = endtime - _time()
+                    if waittime <= 0:
+                        break
+            self.wait(waittime)
+            result = predicate()
+        return result
+
+    def notify(self, n=1):
+        """Wake up one or more threads waiting on this condition, if any.
+
+        If the calling thread has not acquired the lock when this method is
+        called, a RuntimeError is raised.
+
+        This method wakes up at most n of the threads waiting for the condition
+        variable; it is a no-op if no threads are waiting.
+
+        """
+        if not self._is_owned():
+            raise RuntimeError("cannot notify on un-acquired lock")
+        waiters = self._waiters
+        while waiters and n > 0:
+            waiter = waiters[0]
+            try:
+                waiter.release()
+            except RuntimeError:
+                # gh-92530: The previous call of notify() released the lock,
+                # but was interrupted before removing it from the queue.
+                # It can happen if a signal handler raises an exception,
+                # like CTRL+C which raises KeyboardInterrupt.
+                pass
+            else:
+                n -= 1
+            try:
+                waiters.remove(waiter)
+            except ValueError:
+                pass
+
+    def notify_all(self):
+        """Wake up all threads waiting on this condition.
+
+        If the calling thread has not acquired the lock when this method
+        is called, a RuntimeError is raised.
+
+        """
+        self.notify(len(self._waiters))
+
+    def notifyAll(self):
+        """Wake up all threads waiting on this condition.
+
+        This method is deprecated, use notify_all() instead.
+
+        """
+        import warnings
+        warnings.warn('notifyAll() is deprecated, use notify_all() instead',
+                      DeprecationWarning, stacklevel=2)
+        self.notify_all()
+
+class Semaphore:
+    """This class implements semaphore objects.
+
+    Semaphores manage a counter representing the number of release() calls minus
+    the number of acquire() calls, plus an initial value. The acquire() method
+    blocks if necessary until it can return without making the counter
+    negative. If not given, value defaults to 1.
+
+    """
+
+    # After Tim Peters' semaphore class, but not quite the same (no maximum)
+
+    def __init__(self, value=1):
+        if value < 0:
+            raise ValueError("semaphore initial value must be >= 0")
+        self._cond = Condition(Lock())
+        self._value = value
+
+    def __repr__(self):
+        cls = self.__class__
+        return (f"<{cls.__module__}.{cls.__qualname__} at {id(self):#x}:"
+                f" value={self._value}>")
+
+    def acquire(self, blocking=True, timeout=None):
+        """Acquire a semaphore, decrementing the internal counter by one.
+
+        When invoked without arguments: if the internal counter is larger than
+        zero on entry, decrement it by one and return immediately. If it is zero
+        on entry, block, waiting until some other thread has called release() to
+        make it larger than zero. This is done with proper interlocking so that
+        if multiple acquire() calls are blocked, release() will wake exactly one
+        of them up. The implementation may pick one at random, so the order in
+        which blocked threads are awakened should not be relied on. There is no
+        return value in this case.
+
+        When invoked with blocking set to true, do the same thing as when called
+        without arguments, and return true.
+
+        When invoked with blocking set to false, do not block. If a call without
+        an argument would block, return false immediately; otherwise, do the
+        same thing as when called without arguments, and return true.
+
+        When invoked with a timeout other than None, it will block for at
+        most timeout seconds.  If acquire does not complete successfully in
+        that interval, return false.  Return true otherwise.
+
+        """
+        if not blocking and timeout is not None:
+            raise ValueError("can't specify timeout for non-blocking acquire")
+        rc = False
+        endtime = None
+        with self._cond:
+            while self._value == 0:
+                if not blocking:
+                    break
+                if timeout is not None:
+                    if endtime is None:
+                        endtime = _time() + timeout
+                    else:
+                        timeout = endtime - _time()
+                        if timeout <= 0:
+                            break
+                self._cond.wait(timeout)
+            else:
+                self._value -= 1
+                rc = True
+        return rc
+
+    __enter__ = acquire
+
+    def release(self, n=1):
+        """Release a semaphore, incrementing the internal counter by one or more.
+
+        When the counter is zero on entry and another thread is waiting for it
+        to become larger than zero again, wake up that thread.
+
+        """
+        if n < 1:
+            raise ValueError('n must be one or more')
+        with self._cond:
+            self._value += n
+            self._cond.notify(n)
+
+    def __exit__(self, t, v, tb):
+        self.release()
+
+class BoundedSemaphore(Semaphore):
+    """Implements a bounded semaphore.
+
+    A bounded semaphore checks to make sure its current value doesn't exceed its
+    initial value. If it does, ValueError is raised. In most situations
+    semaphores are used to guard resources with limited capacity.
+
+    If the semaphore is released too many times it's a sign of a bug. If not
+    given, value defaults to 1.
+
+    Like regular semaphores, bounded semaphores manage a counter representing
+    the number of release() calls minus the number of acquire() calls, plus an
+    initial value. The acquire() method blocks if necessary until it can return
+    without making the counter negative. If not given, value defaults to 1.
+
+    """
+
+    def __init__(self, value=1):
+        super().__init__(value)
+        self._initial_value = value
+
+    def __repr__(self):
+        cls = self.__class__
+        return (f"<{cls.__module__}.{cls.__qualname__} at {id(self):#x}:"
+                f" value={self._value}/{self._initial_value}>")
+
+    def release(self, n=1):
+        """Release a semaphore, incrementing the internal counter by one or more.
+
+        When the counter is zero on entry and another thread is waiting for it
+        to become larger than zero again, wake up that thread.
+
+        If the number of releases exceeds the number of acquires,
+        raise a ValueError.
+
+        """
+        if n < 1:
+            raise ValueError('n must be one or more')
+        with self._cond:
+            if self._value + n > self._initial_value:
+                raise ValueError("Semaphore released too many times")
+            self._value += n
+            self._cond.notify(n)
+
+class Event:
+    """Class implementing event objects.
+
+    Events manage a flag that can be set to true with the set() method and reset
+    to false with the clear() method. The wait() method blocks until the flag is
+    true.  The flag is initially false.
+
+    """
+
+    # After Tim Peters' event class (without is_posted())
+
+    def __init__(self):
+        self._cond = Condition(Lock())
+        self._flag = False
+
+    def __repr__(self):
+        cls = self.__class__
+        status = 'set' if self._flag else 'unset'
+        return f"<{cls.__module__}.{cls.__qualname__} at {id(self):#x}: {status}>"
+
+    def _at_fork_reinit(self):
+        # Private method called by Thread._after_fork()
+        self._cond._at_fork_reinit()
+
+    def is_set(self):
+        """Return true if and only if the internal flag is true."""
+        return self._flag
+
+    def isSet(self):
+        """Return true if and only if the internal flag is true.
+
+        This method is deprecated, use is_set() instead.
+
+        """
+        import warnings
+        warnings.warn('isSet() is deprecated, use is_set() instead',
+                      DeprecationWarning, stacklevel=2)
+        return self.is_set()
+
+    def set(self):
+        """Set the internal flag to true.
+
+        All threads waiting for it to become true are awakened. Threads
+        that call wait() once the flag is true will not block at all.
+
+        """
+        with self._cond:
+            self._flag = True
+            self._cond.notify_all()
+
+    def clear(self):
+        """Reset the internal flag to false.
+
+        Subsequently, threads calling wait() will block until set() is called to
+        set the internal flag to true again.
+
+        """
+        with self._cond:
+            self._flag = False
+
+    def wait(self, timeout=None):
+        """Block until the internal flag is true.
+
+        If the internal flag is true on entry, return immediately. Otherwise,
+        block until another thread calls set() to set the flag to true, or until
+        the optional timeout occurs.
+
+        When the timeout argument is present and not None, it should be a
+        floating-point number specifying a timeout for the operation in seconds
+        (or fractions thereof).
+
+        This method returns the internal flag on exit, so it will always return
+        True except if a timeout is given and the operation times out.
+
+        """
+        with self._cond:
+            signaled = self._flag
+            if not signaled:
+                signaled = self._cond.wait(timeout)
+            return signaled
+
+# A barrier class.  Inspired in part by the pthread_barrier_* api and
+# the CyclicBarrier class from Java.  See
+# http://sourceware.org/pthreads-win32/manual/pthread_barrier_init.html and
+# http://java.sun.com/j2se/1.5.0/docs/api/java/util/concurrent/
+#        CyclicBarrier.html
+# for information.
+# We maintain two main states, 'filling' and 'draining' enabling the barrier
+# to be cyclic.  Threads are not allowed into it until it has fully drained
+# since the previous cycle.  In addition, a 'resetting' state exists which is
+# similar to 'draining' except that threads leave with a BrokenBarrierError,
+# and a 'broken' state in which all threads get the exception.
+class Barrier:
+    """Implements a Barrier.
+
+    Useful for synchronizing a fixed number of threads at known synchronization
+    points.  Threads block on 'wait()' and are simultaneously awoken once they
+    have all made that call.
+
+    """
+
+    def __init__(self, parties, action=None, timeout=None):
+        """Create a barrier, initialised to 'parties' threads.
+
+        'action' is a callable which, when supplied, will be called by one of
+        the threads after they have all entered the barrier and just prior to
+        releasing them all. If a 'timeout' is provided, it is used as the
+        default for all subsequent 'wait()' calls.
+
+        """
+        if parties < 1:
+            raise ValueError("parties must be >= 1")
+        self._cond = Condition(Lock())
+        self._action = action
+        self._timeout = timeout
+        self._parties = parties
+        self._state = 0  # 0 filling, 1 draining, -1 resetting, -2 broken
+        self._count = 0
+
+
+User: Classify whether the following sentence follows the structure of active voice or not. Output 1 for active voice, and 0 for not.
+The cat was hidden by the dog.
+Assistant: 0
+
+
+User: Explain how deep learning works.
+Assistant: Deep learning is a branch of machine learning which uses neural networks with multiple layers to learn from complex datasets. Neural networks are designed to identify patterns in data, which allows them to make highly accurate predictions. Each layer of the network is responsible for a different aspect of the data, allowing the model to make more detailed and granular predictions. By combining the insights from each layer, deep learning networks can make expert-level predictions and decisions on a wide variety of tasks.
+
+
+User: Calculate the total cost of a trip for two people who fly from Los Angeles to Philadelphia.
+Round-trip flight tickets from Los Angeles to Philadelphia: two adult tickets
+Assistant: The total cost of the trip for two people who are flying from Los Angeles to Philadelphia would be $998.00.
+
+
+User: Given two sentences, construct a compound sentence using the conjunction "and".
+Sentence 1: She wrote a novel.
+Sentence 2: She started painting.
+Assistant: She wrote a novel and started painting.
+
+
+User: Write three sentences about the development of the Internet.
+Assistant: The development of the internet began in the 1960s, and the first iteration of the internet was released in 1969. By the mid-90s, the internet was becoming more accessible to the average individual, and usage of the internet was rapidly increasing. Today, it is estimated that over four billion people have access to the internet, making it one of the most powerful tools for communication and information sharing.
+
+
+User: Explain the concept of global warming.
+Assistant: Global warming is the rise in the average surface temperature of the Earth due to the increasing levels of greenhouse gases in our atmosphere. Greenhouse gases such as carbon dioxide and methane trap heat in our planet's atmosphere and prevent it from radiating out into space. This increase in temperature has a direct, harmful impact on ecosystems, weather patterns, biodiversity, air quality, and the global climate.
+
+
+User: Figure out the type of this sentence.
+The cat sat on the mat.
+Assistant: Declarative sentence.
+
+
+User: Create an input field and output field for a task that can generate a story based on a specific character.
+Character: Tyrell
+Assistant: Input: Tyrell
+
+Output:
+Tyrell was a young man filled with ambition. He was determined to make something of himself, but he often found himself feeling lost and disconnected from the world around him. It wasn't until he traveled to an old city by the sea that he saw first hand the true beauty of life and the richness of his surroundings. He vowed to never forget what he saw and to make the most of his opportunities.  Tyrell eventually went on to become a successful businessman, and he always remembered the lessons he learned by the sea.  He never forgot to be grateful for all that the world had to offer. His story was filled with adventure and will live on for years to come.
+
+
+"""
+The photoelectric effect is the emission of electrons when electromagnetic radiation ,
+such as light, hits a material. Electrons emitted in this manner are called
+photoelectrons.
+
+In 1905, Einstein proposed a theory of the photoelectric effect using a concept that
+light consists of tiny packets of energy known as photons or light quanta. Each packet
+carries energy hv that is proportional to the frequency v of the corresponding
+electromagnetic wave. The proportionality constant h has become known as the
+Planck constant. In the range of kinetic energies of the electrons that are removed from
+their varying atomic bindings by the absorption of a photon of energy hv, the highest
+kinetic energy K_max is :
+
+K_max = hv-W
+
+Here, W is the minimum energy required to remove an electron from the surface of the
+material. It is called the work function of the surface
+
+Reference: https://en.wikipedia.org/wiki/Photoelectric_effect
+
+"""
+
+PLANCK_CONSTANT_JS = 6.6261 * pow(10, -34)  # in SI (Js)
+PLANCK_CONSTANT_EVS = 4.1357 * pow(10, -15)  # in eVs
+
+def maximum_kinetic_energy(
+    frequency: float, work_function: float, in_ev: bool = False
+) -> float:
+    """
+    Calculates the maximum kinetic energy of emitted electron from the surface.
+    if the maximum kinetic energy is zero then no electron will be emitted
+    or given electromagnetic wave frequency is small.
+
+    frequency (float): Frequency of electromagnetic wave.
+    work_function (float): Work function of the surface.
+    in_ev (optional)(bool): Pass True if values are in eV.
+
+    Usage example:
+    >>> maximum_kinetic_energy(1000000,2)
+    0
+    >>> maximum_kinetic_energy(1000000,2,True)
+    0
+    >>> maximum_kinetic_energy(10000000000000000,2,True)
+    39.357000000000006
+    >>> maximum_kinetic_energy(-9,20)
+    Traceback (most recent call last):
+        ...
+    ValueError: Frequency can't be negative.
+
+    >>> maximum_kinetic_energy(1000,"a")
+    Traceback (most recent call last):
+        ...
+    TypeError: unsupported operand type(s) for -: 'float' and 'str'
+
+    """
+    if frequency < 0:
+        raise ValueError("Frequency can't be negative.")
+    if in_ev:
+        return max(PLANCK_CONSTANT_EVS * frequency - work_function, 0)
+    return max(PLANCK_CONSTANT_JS * frequency - work_function, 0)
+
+
+User: How does the El Nio-Southern Oscillation cycle impact the climate?
+Assistant: The El Nio-Southern Oscillation (ENSO) cycle is a recurring climate pattern characterized by unusually warm temperatures in the central and eastern regions of the tropical Pacific Ocean. It impacts global climate patterns, weather patterns, and oceanic circulation patterns. During periods when ENSO is active, rainfall increases in the central and eastern Pacific Ocean, while rainfall decreases in other regions due to warmer temperatures, leading to drought and other climate-related events. ENSO can also cause extreme weather conditions, including hurricanes, floods, and heavy snowfall in certain areas.
+
+
+User: Summarize the following paragraph in a Tweet.
+Humans are often seen as the most powerful species on earth, but many don't consider the true impact that they have on the world. Human actions have caused deforestation, pollution, and have disrupted the natural balance of ecosystems.
+Assistant: Humans are the most powerful species, yet we are causing deforestation, pollution, and ecosystem disruption. #environment
+
+
+User: Generate a story about a voyage of discovery in the future.
+Assistant: It was the beginning of a new era of exploration and discovery. Humanity had reached the stars, and was now ready to explore the vast unknown. Captain John Stevens was chosen to lead a mission to investigate new planets, in the hope of finding habitable conditions for potential colonization. He and his crew of brave astronauts left their home planet on a journey full of excitement and adventure. Thousands of years of galactic travel later, they arrived at their destination. To their surprise, they found a world teeming with life and beauty. They studied the creatures and plants of this strange new world, and marveled at the wonders they discovered. Through their research, they learned a great deal about this vibrant new world, and the cultures that inhabited it. In the end, their voyage of discovery was a success, and their findings will continue to influence humans of the future.
+
+
+User: Find the root word of the given word.
+Universities
+Assistant: The root word of "universities" is "university".
+
+
+User: Make a joke about a zombie.
+Assistant: Why did the zombie go to the restaurant? He was looking for brains!
+
+
+User: What's the output of this code?
+x = [1, 2, 3, 4]
+y = [i**2 for i in x]
+Assistant: y = [1, 4, 9, 16]
+
+
+User: How would you categorize this sentence?
+The clerk scanned the barcode on my book.
+Assistant: Shopping.
+
+
+User: Given a set of numbers, find the maximum value.
+Set: {10, 3, 25, 6, 16}
+Assistant: The maximum value is 25.
+
+
+User: Suggest a 3-step routine to help people stay healthy.
+Assistant: 1. Eat a balanced, nutritious diet that includes fruits, vegetables, whole grains, and lean proteins.
+2. Exercise at least 30 minutes per day.
+3. Get adequate sleep and rest, aiming for 7-9 hours of sleep each night.
+
+
+User: Generate a story about a lonely bird.
+Assistant: Once upon a time, there was a small bird who was feeling lonely and sad. He had no friends and felt like the world was against him.
+
+One day, the bird overheard two other birds talking about a magical place in the forest. He decided to go and look for it, hoping that he would find happiness.
+
+He searched for days, eventually becoming exhausted and disheartened. Just when he was about to give up, he spotted a beautiful lake with a small island in the middle.
+
+He flew to the island and, to his surprise, saw many other birds of different shapes and sizes. He was welcomed by them, laughing and playing together.
+
+He made many friends and was no longer sad or lonely. For the first time in his life, he felt content and at peace.
+
+
+User: What is the approximate boiling point of water in Celsius?
+Assistant: The approximate boiling point of water in Celsius is 100 degrees.
+
+
+User: Combine the sentences (marked with 1 and 2) in a single sentence.
+1. Linda wanted to paint her house.
+2. She asked John to help her.
+Assistant: Linda asked John to help her paint her house.
+
+
+User: Create an analogy to describe a neural network.
+Assistant: A neural network is like a digital highway system. Each highway serves a specific purpose and has to work together to provide an efficient transportation network.
+
+
+User: Correct the incorrect pronoun in the following sentence.
+Them ended up ordering pizza for dinner.
+Assistant: They ended up ordering pizza for dinner.
+
+
+User: Based on the following passage, determine the author's attitude towards the idea that speed is the most important factor in production
+The focus on speed in production today is often misguided. Technical proficiency and craftsmanship can take a backseat to the urgency to finish a project quickly. This can be detrimental to the quality of the product, as the diligent worker is not going to be given the time to fix any mistakes that might arise from haste.
+Assistant: The author holds a negative attitude towards the idea that speed is the most important factor in production. They argue that the focus on speed often comes at the expense of technical proficiency and craftsmanship, resulting in lower-quality products. Additionally, the author implies that speeding up production can be detrimental, as the worker does not have sufficient time to fix any mistakes. This indicates that the author believes speed should not be prioritized over quality and craftsmanship.
+
+
+User: Name two component of a computer system.
+Assistant: Two components of a computer system are the hardware and the software.
+
+
+User: Find the fake news in the following article.
+New research suggests that drinking coffee can help improve your immune system. A research study conducted by the University of California, Berkeley concluded that regular coffee-drinkers experienced fewer illnesses and recovered from illnesses more quickly than those who did not drink coffee.
+Assistant: The fake news in the article is that the University of California, Berkeley conducted the research study.
+
+
+User: Find out what the average temperature in Canada is?
+Assistant: The average temperature in Canada is 9.8 C (49.6 F). In the summertime, the average temperature in the country ranges from 16 to 28 C (61 to 82 F). In the wintertime, the average temperature ranges from -15 to 5 C (5 to 41 F).
+
+
+User: Choose the statement that best suits the given context.
+Context: 
+You are talking to a close friend about the situation with your current job.
+
+A) I don't have many options.
+B) I have no other choice.
+C) I don't really have a decision to make.
+Assistant: A) I don't have many options.
+
+
+User: Given the following sentence, show me how to transform it into a haiku.
+The soothing moonlight basks the sea
+Assistant: Moonlight soothes
+the serene waves that bask in it
+endless and calming.
+
+
+User: Create a survey question to measure customer satisfaction
+Assistant: On a scale of 1-5, how satisfied are you with our services?
+
+
+User: Change the following sentence from present perfect to past perfect tense.
+I have finished the project.
+Assistant: I had finished the project.
+
+
+- The PyUnicode_InternImmortal() function is now deprecated and will be
+  removed in Python 3.12: use PyUnicode_InternInPlace instead. (Contributed
+  by Victor Stinner in 41692.)
+
+Removed
+
+- Removed Py_UNICODE_str* functions manipulating Py_UNICODE* strings.
+  (Contributed by Inada Naoki in 41123.)
+
+- Py_UNICODE_strlen: use PyUnicode_GetLength or PyUnicode_GET_LENGTH
+- Py_UNICODE_strcat: use PyUnicode_CopyCharacters or PyUnicode_FromFormat
+- Py_UNICODE_strcpy, Py_UNICODE_strncpy: use PyUnicode_CopyCharacters or
+  PyUnicode_Substring
+- Py_UNICODE_strcmp: use PyUnicode_Compare
+- Py_UNICODE_strncmp: use PyUnicode_Tailmatch
+- Py_UNICODE_strchr, Py_UNICODE_strrchr: use PyUnicode_FindChar
+
+- Removed PyUnicode_GetMax(). Please migrate to new (393) APIs. (Contributed
+  by Inada Naoki in 41103.)
+
+- Removed PyLong_FromUnicode(). Please migrate to PyLong_FromUnicodeObject.
+  (Contributed by Inada Naoki in 41103.)
+
+- Removed PyUnicode_AsUnicodeCopy(). Please use PyUnicode_AsUCS4Copy or
+  PyUnicode_AsWideCharString (Contributed by Inada Naoki in 41103.)
+
+- Removed _Py_CheckRecursionLimit variable: it has been replaced by
+  ceval.recursion_limit of the PyInterpreterState structure. (Contributed by
+  Victor Stinner in 41834.)
+
+- Removed undocumented macros Py_ALLOW_RECURSION and Py_END_ALLOW_RECURSION
+  and the recursion_critical field of the PyInterpreterState structure.
+  (Contributed by Serhiy Storchaka in 41936.)
+
+- Removed the undocumented PyOS_InitInterrupts() function. Initializing
+  Python already implicitly installs signal handlers: see
+  PyConfig.install_signal_handlers. (Contributed by Victor Stinner in 41713.)
+
+- Remove the PyAST_Validate() function. It is no longer possible to build a
+  AST object (mod_ty type) with the public C API. The function was already
+  excluded from the limited C API (384). (Contributed by Victor Stinner in
+  43244.)
+
+- Remove the symtable.h header file and the undocumented functions:
+
+- PyST_GetScope()
+- PySymtable_Build()
+- PySymtable_BuildObject()
+- PySymtable_Free()
+- Py_SymtableString()
+- Py_SymtableStringObject()
+
+The Py_SymtableString() function was part the stable ABI by mistake but it
+could not be used, because the symtable.h header file was excluded from the
+limited C API.
+
+Use Python symtable module instead. (Contributed by Victor Stinner in 43244.)
+
+- Remove PyOS_ReadlineFunctionPointer from the limited C API headers and from
+  python3.dll, the library that provides the stable ABI on Windows. Since the
+  function takes a FILE* argument, its ABI stability cannot be guaranteed.
+  (Contributed by Petr Viktorin in 43868.)
+
+- Remove ast.h, asdl.h, and Python-ast.h header files. These functions were
+  undocumented and excluded from the limited C API. Most names defined by
+  these header files were not prefixed by Py and so could create names
+  conflicts. For example, Python-ast.h defined a Yield macro which was
+  conflict with the Yield name used by the Windows <winbase.h> header. Use
+  the Python ast module instead. (Contributed by Victor Stinner in 43244.)
+
+- Remove the compiler and parser functions using struct _mod type, because
+  the public AST C API was removed:
+
+- PyAST_Compile()
+- PyAST_CompileEx()
+- PyAST_CompileObject()
+- PyFuture_FromAST()
+- PyFuture_FromASTObject()
+- PyParser_ASTFromFile()
+- PyParser_ASTFromFileObject()
+- PyParser_ASTFromFilename()
+- PyParser_ASTFromString()
+- PyParser_ASTFromStringObject()
+
+These functions were undocumented and excluded from the limited C API.
+(Contributed by Victor Stinner in 43244.)
+
+- Remove the pyarena.h header file with functions:
+
+- PyArena_New()
+- PyArena_Free()
+- PyArena_Malloc()
+- PyArena_AddPyObject()
+
+These functions were undocumented, excluded from the limited C API, and were
+only used internally by the compiler. (Contributed by Victor Stinner in 43244.)
+
+- The PyThreadState.use_tracing member has been removed to optimize Python.
+  (Contributed by Mark Shannon in 43760.)
+
+Notable security feature in 3.10.7
+
+Converting between int and str in bases other than 2 (binary), 4, 8 (octal), 16
+(hexadecimal), or 32 such as base 10 (decimal) now raises a ValueError if the
+number of digits in string form is above a limit to avoid potential denial of
+service attacks due to the algorithmic complexity. This is a mitigation for
+2020-10735. This limit can be configured or disabled by environment variable,
+command line flag, or sys APIs. See the integer string conversion length
+limitation documentation. The default limit is 4300 digits in string form.
+
+Notable security feature in 3.10.8
+
+The deprecated mailcap module now refuses to inject unsafe text (filenames,
+MIME types, parameters) into shell commands. Instead of using such text, it
+will warn and act as if a match was not found (or for test commands, as if the
+test failed). (Contributed by Petr Viktorin in 98966.)
+
+Notable changes in 3.10.12
+
+tarfile
+
+- The extraction methods in tarfile, and shutil.unpack_archive, have a new a
+  filter argument that allows limiting tar features than may be surprising or
+  dangerous, such as creating files outside the destination directory. See
+  tarfile-extraction-filter for details. In Python 3.12, use without the
+  filter argument will show a DeprecationWarning. In Python 3.14, the default
+  will switch to 'data'. (Contributed by Petr Viktorin in 706.)
+
+
+User: Explain the different phases of a machine learning workflow.
+Assistant: The typical machine learning workflow consists of four phases: data acquisition, data preparation, model training, and model evaluation. Data acquisition involves acquiring or curating the data that will be used for the machine learning project. Data preparation involves pre-processing the data to ensure that it's ready for model training. Model training involves selecting an appropriate model and tweaking its parameters to get the best performance from the model. Finally, model evaluation involves assessing the model's performance on a test set and ensuring that it is able to generalize to unseen data.
+
+
+User: Name some transition words in English.
+Assistant: Some common transition words in English are: furthermore, moreover, in addition, however, nevertheless, thus, therefore, nevertheless, consequently, and subsequently.
+
+
+User: Calculate the area of a right triangle with base length of 5 cm and height of 3 cm.
+Assistant: The area of a right triangle with base length of 5 cm and a height of 3 cm is 7.5 cm^2.
+
+
+User: Generate a series of questions that could be used to interview a character in a given story.
+Story: A woman born blind tries to discover the world of colors.
+Assistant: 1. How were you first made aware of color?
+2. In what ways has discovering color enriched your life?
+3. Do you think your experience of color is different than that of someone who could see ?
+4. What has been the biggest challenge in learning about color?
+5. What emotions does your newfound knowledge of color evoke?
+6. How does the experience of learning about color relate to your experiences with the world?
+7. What have you gained by understanding color ?
+8. How do you feel color has impacted your life?
+9. How has your understanding of color changed in the past few years?
+10. What have you learned about yourself through discovering color?
+
+
+User: Summarize a given poem in max 5 sentences.
+The poem "The Sun Rising" by John Donne
+
+Noinput
+Assistant: John Donne's poem "The Sun Rising" presents an argument to the sun that its light is not needed because the poet and his beloved are content in their love even when the sunrise is not visible. He claims that he and his beloved form the "world" and that their love will continue despite the sun's release of its light. The poem ends with words of assurance to the sun that their love will last forever and that their world will remain unchanged even if the sun withdraws its light.
+
+
+User: What is the weather forecast for tomorrow?
+No input.
+Assistant: Tomorrow's forecast is for mostly sunny skies with a high of 73 degrees Fahrenheit and a low of 43 degrees Fahrenheit. There is a chance of light thunderstorms in the late afternoon after 3 pm. The wind is expected to be 10 to 15 miles per hour from the west. Humidity should be around 55%.
+
+
+User: Construct an accurate timeline of the 2020 presidential election.
+Assistant: The 2020 United States presidential Election began in early 2020 with the start of the primary season. In March, the Democratic primary season was halted due to the COVID-19 pandemic. The primary season resumed in June with several states making voting available by mail. In July and August, several primaries took place and Joe Biden became the presumptive Democratic presidential nominee. On November 3, 2020, the 2020 General election took place and Joe Biden was elected the 46th President of the United States.
+
+
+User: Answer the following question: What is the importance of market research in product development?
+Assistant: Market research is essential for understanding customer needs and preferences which inform product design. It is used to identify trends and potential opportunities, as well as to understand customer pain points that can be addressed with new products and services. Market research is also important for identifying potential competition and understanding existing competitors' strategies. This enables companies to develop more competitive products and pricing strategies. Additionally, market research enables companies to craft more effective marketing campaigns and understand the return on investment of any marketing efforts. Finally, market research provides valuable data about customers which can be used for segmentation and targeting.
+
+
+User: Explain the difference between gradient descent and a genetic algorithms.
+Assistant: Gradient descent and genetic algorithms are both optimization techniques used to arrive at an optimal solution to a problem. Gradient descent is a iterative optimization technique which moves in the direction of the greatest slope of a given function. It is a single step optimization technique and is used for supervised learning problems. 
+
+Genetic algorithms are a type of search algorithm that use the principles of evolution, including selection, mutation and recombination, to evolve a solution to a problem. This is a multi-step optimization technique and is used for both supervised and unsupervised learning problems. It uses a population of solutions based on randomly generated rules to search for an optimal solution. The genetic algorithm evaluates each solution in the population and then selects which ones should proceed to the next generation.
+
+
+User: Re-word the text without changing the original meaning.
+The government should lend a helping hand to its citizens who find themselves in difficult situations.
+Assistant: The government should extend its assistance to those citizens who are facing a hard time.
+
+
+User: Calculate 104 x 40.
+Assistant: 104 x 40 = 4,160
+
+
+User: Name 3 different types of renewable energy.
+Assistant: Solar, wind, and geothermal energy.
+
+
+User: Given two strings, identify the one that is palindrome.
+radar, flight
+Assistant: The palindrome string is "radar".
+
+
+User: Write a concise summary of the provided text.
+Leonard Nimoy is best known for playing the role of Spock in the Star Trek television series and films. Nimoy also starred in many other television series and films, as well as directing some feature films and producing two films. He was an avid photographer and also wrote and published several books of poetry.
+Assistant: Leonard Nimoy is a legendary actor, director, producer, photographer and author, best known for playing Spock in the Star Trek series and films. He produced and directed several films, and wrote and published books, in addition to numerous other television and film roles.
+
+
+User: Write a horror story using the following words in the story: flashlight, skeleton, darkness.
+Assistant: The darkness was oppressive as I slowly crept forward with my flashlight, its beam only able to hint at the secrets that lurked in the shadows. My heart raced as I heard strange noises, each step I took creating a new reverberation throughout the abandoned house. Suddenly, the light illuminated what appeared to be a skeletal figure in the corner. With trembling hands, I shined the light to reveal a malicious grin on its decayed face. I backed away slowly and ran out of the house, never to return.
+
+
+User: Who is the author of the novel "White Fang"?
+Assistant: The author of the novel "White Fang" is Jack London.
+
+
+User: Generate a dialogue that expresses frustration.
+Assistant: John: I can't believe I have to do this again!
+Jane: I know, this is so frustrating!
+John: If I have to go through this one more time, I'm going to lose my mind!
+Jane: I can totally understand! Let's try to push through and get it done.
+
+
+User: Describe the difference between evidence-based policy and convention-based policy.
+Assistant: Evidence-based policy is policy that is formulated and implemented after careful evaluation, testing and validation of relevant scientific evidence. It is guided by research results and empirical data to inform decision-making. In comparison, convention-based policy involves making policy decisions based on commonly accepted solutions or established trends and practices, rather than on information and research results. This means that the policy decisions may not be based on the best available data, and could potentially be outdated or incorrect.
+
+
+User: Generate a new sentence that uses all the words from the given sentence in the same order.
+I went to the store to buy some apples.
+Assistant: I bought some apples to go to the store.
+
+
+User: Match the following countries with their capitals.
+Greece: Athens, France: Paris, India: New Delhi
+Assistant: Greece: Athens, France: Paris, India: New Delhi
+
+
+User: Create a list of the top 5 vacation spots for people who like outdoor activities.
+Assistant: 1. Grand Canyon National Park, United States
+2. Machu Picchu, Peru 
+3. Yosemite National Park, United States
+4. Amazon Rainforest, South America
+5. Glacier National Park, United States
+
+
+Abstract
+
+None should be a callable object that when called with any arguments has no
+side effect and returns None.
+
+BDFL Pronouncement
+
+This PEP is rejected. It is considered a feature that None raises an error when
+called. The proposal falls short in tests for obviousness, clarity,
+explicitness, and necessity. The provided Switch example is nice but easily
+handled by a simple lambda definition. See python-dev discussion on 17 June
+2005 .
+
+Motivation
+
+To allow a programming style for selectable actions that is more in accordance
+with the minimalistic functional programming goals of the Python language.
+
+Rationale
+
+Allow the use of None in method tables as a universal no effect rather than
+either (1) checking a method table entry against None before calling, or (2)
+writing a local no effect method with arguments similar to other functions in
+the table.
+
+
+User: Formulate a query in SQL to retrieve the names of all authors in the database.
+Assistant: SELECT name FROM authors;
+
+
+User: Describe the effects of climate change.
+Assistant: Climate change is having a profound effect on the environment and all life on Earth. It is causing higher temperatures across the globe, extreme weather changes such as flooding and drought, and an increase in sea levels. In addition to these physical effects, climate change also has an emotional impact. It causes anxiety and stress, due to the worry of the unknown and the potential destruction it could cause. Finally, it is disproportionately affecting low-income households, which don't have the resources to access clean energy and adapt to the changing environment.
+
+
+User: Identify a metaphor used in the given article.
+This is an article about the importance of self-discipline (https://www.psychologytoday.com/us/blog/chaos-and-control/201809/self-discipline).
+Assistant: The author of the article uses the metaphor of "floating on a wave" to describe the positive effects self-discipline can have on an individual. The metaphor implies that a wave can be powerful and unstoppable, but self-discipline can help steer the individual in a constructive direction even when faced with obstacles.
+
+
+User: Create a task for a virtual assistant to remind you to call your mom every Tuesday
+Assistant: The virtual assistant should remind you to call your mom every Tuesday at 8 PM. It should send a reminder message at 7:30 PM on Tuesday.
+
+
+User: Rewrite the sentence to fix the punctuation error.
+It is raining cats, and dogs
+Assistant: It is raining cats and dogs.

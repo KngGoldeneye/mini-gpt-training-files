@@ -1,0 +1,80 @@
+{
+  "name": "python_chat_6mb",
+  "target_mb": 6.0,
+  "mode": "pinned",
+  "sources": {
+    "python_curated": {
+      "enabled": true,
+      "weight": 1.0,
+      "options": {
+        "categories": [
+          "code: standard library",
+          "code: TheAlgorithms",
+          "code: libraries",
+          "prose: Python documentation",
+          "prose: library documentation",
+          "prose: PEPs"
+        ]
+      }
+    },
+    "english_prose": {
+      "enabled": false,
+      "weight": 1.0,
+      "options": {
+        "subtypes": [
+          "wikipedia"
+        ],
+        "wiki_topics": "Python, artificial intelligence, space, mathematics"
+      }
+    },
+    "chat_qa": {
+      "enabled": true,
+      "weight": 2.0,
+      "options": {
+        "preset": "alpaca",
+        "local_files": []
+      }
+    },
+    "local_files": {
+      "enabled": false,
+      "weight": 1.0,
+      "options": {
+        "paths": [],
+        "clean_markup": true
+      }
+    },
+    "hf_github": {
+      "enabled": false,
+      "weight": 1.0,
+      "options": {
+        "hf_dataset": "",
+        "hf_column": "",
+        "github_urls": [],
+        "github_exts": ".py,.md,.txt"
+      }
+    },
+    "synthetic_llm": {
+      "enabled": false,
+      "weight": 1.0,
+      "options": {
+        "provider": "ollama",
+        "style": "Chat / Q&A",
+        "num_examples": 40,
+        "topic": "Python programming tips, clean algorithms, and debugging Q&A",
+        "llm_config": {
+          "theme": "windows",
+          "source_mode": "pinned",
+          "ollama_url": "http://localhost:11434",
+          "ollama_model": "",
+          "gemini_api_key": "",
+          "gemini_model": "gemini-2.5-flash",
+          "openai_base_url": "https://api.openai.com/v1",
+          "openai_api_key": "",
+          "openai_model": "gpt-4o-mini",
+          "colab_drive_root": "/content/drive/MyDrive/mini_gpt_runs",
+          "colab_repo_url": "https://github.com/KngGoldeneye/mini-gpt"
+        }
+      }
+    }
+  }
+}
